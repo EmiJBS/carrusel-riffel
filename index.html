@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock · carrusel de la visita con Elizalde Riffel</title>
+<meta property="og:title" content="Mock · carrusel de la visita con Elizalde Riffel">
+<meta property="og:description" content="Cómo quedaría la publicación en Instagram: 6 fotos, 1 video y el texto.">
+<meta property="og:image" content="https://emijbs.github.io/carrusel-riffel/img/og.jpg">
+<meta property="og:type" content="website">
+<style>
+  :root { --ink:#000; --muted:#737373; --line:#dbdbdb; --link:#00376b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:#efefef; color:var(--ink);
+         display:flex; flex-direction:column; align-items:center; padding:24px 12px 48px; gap:16px; }
+  .ctrl { display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; font-size:14px; }
+  .ctrl button { font:inherit; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .ctrl button.on { background:#000; color:#fff; border-color:#000; }
+  .nota { font-size:12px; color:var(--muted); max-width:390px; text-align:center; line-height:1.4; }
+  .phone { width:390px; max-width:100%; background:#fff; border-radius:28px; overflow:hidden;
+           box-shadow:0 0 0 10px #111, 0 20px 50px rgba(0,0,0,.25); }
+  .status { height:44px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:14px; font-weight:600; }
+  .topbar { height:44px; display:flex; align-items:center; padding:0 12px; border-bottom:1px solid #efefef; font-weight:600; font-size:16px; gap:10px; }
+  .topbar img { width:22px; }
+  .head { display:flex; align-items:center; padding:10px 12px; gap:10px; }
+  .avs { position:relative; width:40px; height:36px; flex:none; }
+  .av { position:absolute; width:28px; height:28px; border-radius:50%; border:2px solid #fff; object-fit:cover; background:#c9c9c9; }
+  .av.a { left:0; top:0; } .av.b { left:12px; top:8px; display:flex; align-items:center; justify-content:center;
+          font-size:9px; font-weight:700; color:#fff; background:#5a6b4e; }
+  .who { flex:1; min-width:0; line-height:1.25; }
+  .who b { font-size:14px; font-weight:600; }
+  .who small { display:block; font-size:12px; color:var(--ink); }
+  .head > img { width:24px; }
+  .media { position:relative; aspect-ratio:4/5; background:#000; }
+  .track { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .track::-webkit-scrollbar { display:none; }
+  .track > * { flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align:start; }
+  .count { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; padding:4px 9px; border-radius:12px; }
+  .nav { position:absolute; top:50%; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:0;
+         background:rgba(255,255,255,.85); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .nav img { width:16px; } .nav.l { left:8px; } .nav.r { right:8px; } .nav[hidden] { display:none; }
+  .actions { display:flex; align-items:center; padding:8px 12px 4px; position:relative; }
+  .actions .ic { width:26px; margin-right:14px; }
+  .actions .bm { margin-left:auto; margin-right:0; }
+  .dots { position:absolute; left:50%; transform:translateX(-50%); display:flex; gap:4px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:#c7c7c7; }
+  .dots i.on { background:#0095f6; }
+  .cap { padding:4px 12px 0; font-size:14px; line-height:18px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cap.cerrado { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer; }
+  .mas { padding:0 12px; font-size:14px; color:var(--muted); cursor:pointer; }
+  .cap b { font-weight:600; }
+  .cap .lk { color:var(--link); }
+  .cap mark { background:#ffe58a; color:#5c4400; border-radius:3px; padding:0 2px; }
+  @media (max-width:480px) {
+    body { padding:12px 0 0; background:#fff; gap:10px; }
+    .phone { border-radius:0; box-shadow:none; width:100%; }
+    .status { display:none; }
+    .nota { padding:0 12px; }
+  }
+  .fecha { padding:8px 12px 18px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="ctrl">
+  <button data-v="prop" class="on">Texto propuesto</button>
+  <button data-v="orig">Texto original</button>
+</div>
+<p class="nota">Mock de revisión. En amarillo, los datos que faltan. Pasá las fotos con las flechas o deslizando.</p>
+
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="topbar"><img src="ic-caret-left.svg" alt="">Publicaciones</div>
+
+  <div class="head">
+    <div class="avs"><img class="av a" src="img/perfil.png" alt=""><span class="av b">ER</span></div>
+    <div class="who"><b>pulso.management</b> y <b>elizalderiffel</b><small>Chaco, Paraguay</small></div>
+    <img src="ic-dots-three.svg" alt="">
+  </div>
+
+  <div class="media">
+    <div class="track" id="track">
+      <img src="img/04.jpg" alt="">
+      <img src="img/02.jpg" alt="">
+      <img src="img/03.jpg" alt="">
+      <img src="img/01.jpg" alt="">
+      <img src="img/05.jpg" alt="">
+      <video src="img/06.mp4" poster="img/06.jpg" muted loop playsinline autoplay></video>
+      <img src="img/07.jpg" alt="">
+    </div>
+    <span class="count" id="count">1/7</span>
+    <button class="nav l" id="prev" hidden><img src="ic-caret-left.svg" alt="Anterior"></button>
+    <button class="nav r" id="next"><img src="ic-caret-right.svg" alt="Siguiente"></button>
+  </div>
+
+  <div class="actions">
+    <img class="ic" src="ic-heart.svg" alt="">
+    <img class="ic" src="ic-chat-circle.svg" alt="">
+    <img class="ic" src="ic-paper-plane-tilt.svg" alt="">
+    <div class="dots" id="dots"></div>
+    <img class="ic bm" src="ic-bookmark-simple.svg" alt="">
+  </div>
+
+  <div class="cap cerrado" id="cap"></div>
+  <div class="mas" id="mas">más</div>
+  <div class="fecha">18 de diciembre</div>
+</div>
+
+<script>
+const TEXTOS = {
+prop: `Aumentar la carga no alcanza si el sistema no acompaña. 🇵🇾🤝🇦🇷
+
+Esta semana recorrimos con @sebastianluisriffel (@elizalderiffel) un campo del Chaco paraguayo que estamos ordenando para crecer en escala.
+
+1. Ordenar antes de cargar. Sectores, superficie útil medida y el pasto planificado mes a mes, para llegar al invierno con margen.
+
+2. Un modelo que cuida la caja. Cría en capitalización, recría y terminación intensiva a pasto (TIP): sostener la carga y sumar kilos sin inmovilizar capital de más.
+
+3. Con más hacienda, la infraestructura define el resultado. El agua, el equipo, la movilidad y los datos de todos los días deciden si el crecimiento se vuelve plata.
+
+[FALTA: qué está bien y qué falta, en una línea]
+
+Gracias, Sebastián, por la visita y la franqueza. Mirar el mismo campo desde Paraguay y desde Argentina suma.
+
+En tu campo, qué te frena hoy para dar el próximo salto: el pasto, el agua, el equipo o los datos? Te leemos. 👇
+
+#GanaderiaParaguaya #ChacoParaguayo #GestionGanadera #TerminacionIntensivaAPasto #CampoParaguayo`,
+orig: `Aumentar la carga no alcanza si el sistema no acompaña. 🇵🇾🤝🇦🇷
+
+Esta semana recibimos a @sebastianluisriffel (@elizalderiffel) en el Chaco paraguayo para una jornada de recorrida, números y criterio de campo.
+
+Más que mostrar un buen lote, abrimos el proceso real de cómo estamos ordenando un campo para crecer en escala sin perder el control del negocio:
+
+1. Ordenar antes de cargar. Sectorización, lectura real de la superficie útil y planificación mensual de la curva de pasto para acompañar el crecimiento y llegar al invierno con margen.
+
+2. Un modelo híbrido que cuida la caja. Combinar cría en capitalización, recría y Terminación Intensiva a Pasto (TIP) para sostener la carga, agregar kilos y acelerar la rotación sin inmovilizar capital de más.
+
+3. Cuando crece la hacienda, la infraestructura define el resultado. El pasto es solo una parte: el agua, el equipo de campo, la movilidad y los datos diarios son los que deciden si ese crecimiento se transforma en rentabilidad real.
+
+Qué valor tiene contrastar miradas entre Paraguay y Argentina con la libreta en la mano y las botas en el potrero. Gracias, Sebastián, por la visita, la franqueza y el intercambio técnico.
+
+En tu campo, ¿qué te está frenando hoy para dar el próximo salto: el pasto, el agua, el equipo o los datos? Te leemos abajo. 👇
+
+#PulsoManagement #GanaderiaParaguaya #ChacoParaguayo #GestionGanadera #GanaderiaDePrecision #AgronegociosParaguay #TIP #TerminacionIntensivaAPasto #CampoParaguayo`
+};
+
+const cap = document.getElementById('cap'), mas = document.getElementById('mas');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function pintar(v) {
+  let t = esc(TEXTOS[v])
+    .replace(/\[FALTA[^\]]*\]/g, m => `<mark>${m}</mark>`)
+    .replace(/([@#][\wÁÉÍÓÚáéíóúñÑ.]+)/g, (m) => `<span class="lk">${m.replace(/[.]+$/,'')}</span>${m.match(/[.]+$/) ? m.match(/[.]+$/)[0] : ''}`);
+  cap.innerHTML = `<b>pulso.management</b> ` + t;
+  cap.classList.add('cerrado'); mas.hidden = false;
+}
+const abrir = () => { cap.classList.remove('cerrado'); mas.hidden = true; };
+cap.addEventListener('click', abrir); mas.addEventListener('click', abrir);
+document.querySelectorAll('.ctrl button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.ctrl button').forEach(x => x.classList.toggle('on', x === b));
+  pintar(b.dataset.v);
+}));
+pintar('prop');
+
+const track = document.getElementById('track'), n = track.children.length;
+const dots = document.getElementById('dots');
+for (let i = 0; i < n; i++) dots.appendChild(document.createElement('i'));
+function marcar() {
+  const i = Math.round(track.scrollLeft / track.clientWidth);
+  document.getElementById('count').textContent = `${i + 1}/${n}`;
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+  document.getElementById('prev').hidden = i === 0;
+  document.getElementById('next').hidden = i === n - 1;
+}
+track.addEventListener('scroll', marcar);
+document.getElementById('prev').onclick = () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+document.getElementById('next').onclick = () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+marcar();
+</script>
+</body>
+</html>
