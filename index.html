@@ -62,10 +62,6 @@
 </head>
 <body>
 
-<div class="ctrl">
-  <button data-v="prop" class="on">Texto propuesto</button>
-  <button data-v="orig">Texto original</button>
-</div>
 <p class="nota">Mock de revisión. Pasá las fotos con las flechas o deslizando.</p>
 
 <div class="phone">
@@ -122,24 +118,7 @@ Gracias, Sebastián, por la visita y la franqueza. Las miradas distintas entre P
 
 En tu campo, qué te frena hoy para dar el próximo salto: el pasto, el agua, el equipo o los datos? Te leemos. 👇
 
-#GanaderiaParaguaya #ChacoParaguayo #GestionGanadera #TerminacionIntensivaAPasto #CampoParaguayo`,
-orig: `Aumentar la carga no alcanza si el sistema no acompaña. 🇵🇾🤝🇦🇷
-
-Esta semana recibimos a @sebastianluisriffel (@elizalderiffel) en el Chaco paraguayo para una jornada de recorrida, números y criterio de campo.
-
-Más que mostrar un buen lote, abrimos el proceso real de cómo estamos ordenando un campo para crecer en escala sin perder el control del negocio:
-
-1. Ordenar antes de cargar. Sectorización, lectura real de la superficie útil y planificación mensual de la curva de pasto para acompañar el crecimiento y llegar al invierno con margen.
-
-2. Un modelo híbrido que cuida la caja. Combinar cría en capitalización, recría y Terminación Intensiva a Pasto (TIP) para sostener la carga, agregar kilos y acelerar la rotación sin inmovilizar capital de más.
-
-3. Cuando crece la hacienda, la infraestructura define el resultado. El pasto es solo una parte: el agua, el equipo de campo, la movilidad y los datos diarios son los que deciden si ese crecimiento se transforma en rentabilidad real.
-
-Qué valor tiene contrastar miradas entre Paraguay y Argentina con la libreta en la mano y las botas en el potrero. Gracias, Sebastián, por la visita, la franqueza y el intercambio técnico.
-
-En tu campo, ¿qué te está frenando hoy para dar el próximo salto: el pasto, el agua, el equipo o los datos? Te leemos abajo. 👇
-
-#PulsoManagement #GanaderiaParaguaya #ChacoParaguayo #GestionGanadera #GanaderiaDePrecision #AgronegociosParaguay #TIP #TerminacionIntensivaAPasto #CampoParaguayo`
+#GanaderiaParaguaya #ChacoParaguayo #GestionGanadera #TerminacionIntensivaAPasto #CampoParaguayo`
 };
 
 const cap = document.getElementById('cap'), mas = document.getElementById('mas');
@@ -153,10 +132,6 @@ function pintar(v) {
 }
 const abrir = () => { cap.classList.remove('cerrado'); mas.hidden = true; };
 cap.addEventListener('click', abrir); mas.addEventListener('click', abrir);
-document.querySelectorAll('.ctrl button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.ctrl button').forEach(x => x.classList.toggle('on', x === b));
-  pintar(b.dataset.v);
-}));
 pintar('prop');
 
 const track = document.getElementById('track'), n = track.children.length;
